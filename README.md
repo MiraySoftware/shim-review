@@ -276,7 +276,8 @@ files, checkout, build and packaging the built file into a .cab file for x86_64.
 files, checkout, build and packaging the built file into a .cab file for arm64.
 
 *******************************************************************************
-### What changes were made since your SHIM was last signed?
+### What changes were made in the distor's secure boot chain since your SHIM was last signed?
+For example, signing new kernel's variants, UKI, systemd-boot, new certs, new CA, etc..
 *******************************************************************************
 
 Last accepted review:
