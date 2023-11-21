@@ -1,49 +1,39 @@
-Make sure you have provided the following information:
+Confirm the following are included in your repo, checking each box:
 
- - [ ] link to your code branch cloned from rhboot/shim-review in the form user/repo@tag
- - [ ] completed README.md file with the necessary information
- - [ ] shim.efi to be signed
- - [ ] public portion of your certificate embedded in shim (the file passed to VENDOR_CERT_FILE)
- - [ ] any extra patches to shim via your own git tree or as files
- - [ ] any extra patches to grub via your own git tree or as files
- - [ ] build logs
+ - [X] completed README.md file with the necessary information
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/README.md
+ - [X] shim.efi to be signed
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/shim_mirayx64.efi
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/shim_mirayaa64.efi
+ - [X] public portion of your certificate(s) embedded in shim (the file passed to VENDOR_CERT_FILE)
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/MiraySoftwareAG2023.DER.cer
+ - [X] binaries, for which hashes are added to vendor_db ( if you use vendor_db and have hashes allow-listed )
+ Not used
+ - [x] any extra patches to shim via your own git tree or as files
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/shim-patches
+ - [X] any extra patches to grub via your own git tree or as files
+ https://github.com/MiraySoftware/grub2/tree/sysload_2_8
+ - [X] build logs
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/build.x64.log
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/build.aa64.log
+ - [X] a Dockerfile to reproduce the build of the provided shim EFI binaries
+ https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121/Dockerfile
+
+*******************************************************************************
+### What is the link to your tag in a repo cloned from rhboot/shim-review?
+*******************************************************************************
+`https://github.com/MiraySoftware/shim-review/tree/miraysoftware-shim-x64+aa64-20231121`
+
+*******************************************************************************
+### What is the SHA256 hash of your final SHIM binary?
+*******************************************************************************
+
+shim_mirayx64.efi: 53120c5a0fac9274b8fac1ef445358f51b007edc9829d4ab3eac260c8f887de4
+
+shim_mirayaa64.efi: a75cb5e1b8974bffe00c881ad545d2950c63f6de27ee2d58c9913b31c24520e3
 
 
-###### What organization or people are asking to have this signed:
-`[your text here]`
-
-###### What product or service is this for:
-`[your text here]`
-
-###### What is the origin and full version number of your shim?
-`[your text here]`
-
-###### What's the justification that this really does need to be signed for the whole world to be able to boot it:
-`[your text here]`
-
-###### How do you manage and protect the keys used in your SHIM?
-`[your text here]`
-
-###### Do you use EV certificates as embedded certificates in the SHIM?
-`[your text here]`
-
-###### What is the origin and full version number of your bootloader (GRUB or other)?
-`[your text here]`
-
-###### If your SHIM launches any other components, please provide further details on what is launched
-`[your text here]`
-
-###### How do the launched components prevent execution of unauthenticated code?
-`[your text here]`
-
-###### Does your SHIM load any loaders that support loading unsigned kernels (e.g. GRUB)?
-`[your text here]`
-
-###### What kernel are you using? Which patches does it includes to enforce Secure Boot?
-`[your text here]`
-
-###### What changes were made since your SHIM was last signed?
-`[your text here]`
-
-###### What is the hash of your final SHIM binary?
-`[your text here]`
+*******************************************************************************
+### What is the link to your previous shim review request (if any, otherwise N/A)?
+*******************************************************************************
+https://github.com/rhboot/shim-review/issues/247
