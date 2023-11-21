@@ -1,0 +1,40 @@
+#!/bin/bash 
+
+# Redirect output to log file
+rm -f build.aa64.log
+exec > >(tee -i build.aa64.log)
+exec 2>&1
+
+. ./build_shim.inc
+
+OUTNAME=shim_mirayaa64
+
+BUILDDIR=shim_aa64
+
+rm -rf $BUILDDIR
+rm -f BOOTAA64.EFI
+rm -f $OUTNAME.efi
+rm -f $OUTNAME.cab
+rm -f $OUTNAME.cksum
+
+
+getSource $BUILDDIR
+
+cp $CERT $BUILDDIR/
+cp $SBAT $BUILDDIR/data/
+#cp $SHIM_DBX $BUILDDIR/
+
+cd $BUILDDIR
+export VENDOR_CERT_FILE=$CERT
+#export VENDOR_DBX_FILE=$SHIM_DBX
+export DISABLE_REMOVABLE_LOAD_OPTIONS=y
+#export DEFAULT_LOADER="\\\\\\\\grub.efi"
+CROSS_COMPILE="aarch64-linux-gnu-" make
+
+cp shimaa64.efi ../$OUTNAME.efi
+cd ..
+
+sha256sum -b $OUTNAME.efi > $OUTNAME.cksum
+
+cp $OUTNAME.efi BOOTAA64.EFI
+lcab BOOTAA64.EFI $OUTNAME.cab
