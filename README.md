@@ -118,7 +118,6 @@ The applied patches are in subdirectory shim-patches of this submission
 ### What patches are being applied and why:
 *******************************************************************************
 
-* Enable-NX.path
 * Make-sbat_var.S-parse-right-with-buggy-gcc-binutils.patch
 
 Recommended/required upsteam patches after 15.7 release 
@@ -287,16 +286,16 @@ https://github.com/rhboot/shim-review/issues/247
 Changes for Shim:
 
 - Updated to shim 15.7
-- Added patch: Enable.NX
 - Added patch: Make sbat_var.S parse right with buggy gcc/binutils
 - Replaced certificate after the old certificate expired
 - dropped vendor_dbx file
+- SBAT generation number for shim.miray dropped back to 1 (as requested in review)
 
 Changes for Grub:
 - Changed base to fedora-39 and rebased our own patches on top of that branch
-- Added 'grub.rh,2,Red Hat,grub2,2.06-104.fc39,mailto:secalert@redhat.com' to GRUB Sbat to reflect that change
 - Use EFI chainloader instead of Multiboot for Symobi when SecureBoot is active
 - Disable Multiboot loader when SecureBoot is active
+- SBAT generation number for grub.miray dropped back to 1 (as requested in review)
 
 Changes for own operating system Symobi:
 - Added support for EFI boot protocol / EFI chainloader
@@ -308,9 +307,9 @@ Changes for own operating system Symobi:
 ### What is the SHA256 hash of your final SHIM binary?
 *******************************************************************************
 
-shim_mirayx64.efi: 53120c5a0fac9274b8fac1ef445358f51b007edc9829d4ab3eac260c8f887de4
+shim_mirayx64.efi: 9618b067b7b43621f5121394bd3cdebfdde9123317c91dafb003420bedbfc1c4
 
-shim_mirayaa64.efi: a75cb5e1b8974bffe00c881ad545d2950c63f6de27ee2d58c9913b31c24520e3
+shim_mirayaa64.efi: e9e5843dd4d339fcf797d70f76a05833e7ff7286d980c1ca86d43979d38591ff
 
 *******************************************************************************
 ### How do you manage and protect the keys used in your SHIM?
@@ -336,13 +335,12 @@ More information on how SBAT works can be found [here](https://github.com/rhboot
 Shim:
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 shim,3,UEFI shim,shim,1,https://github.com/rhboot/shim
-shim.miray,2,Miray Software,shim,miray-15.7,https://www.miray-software.com
+shim.miray,1,Miray Software,shim,miray-15.7,https://www.miray-software.com
 
 Grub:
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 grub,4,Free Software Foundation,grub,2.06,https://www.gnu.org/software/grub/
-grub.rh,2,Red Hat,grub2,2.06-104.fc39,mailto:secalert@redhat.com
-grub.miray,2,Miray Software,grub2,sysload_2.8.4,https://github.com/MiraySoftware/grub2
+grub.miray,1,Miray Software,grub2,sysload_2.8.4,https://github.com/MiraySoftware/grub2
 
 Symobi:
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
@@ -647,4 +645,3 @@ Symobi does not support loading other kernels
 ### Add any additional information you think we may need to validate this shim.
 *******************************************************************************
 
-Submission ID : 14352259081605212

@@ -20,7 +20,7 @@ REPOSITORY="https://github.com/rhboot/shim.git"
 #REPOSITORY="https://github.com/MiraySoftware/shim.git"
 #git clone --recursive -b $BRANCH $REPOSITORY $1
 
-patch -d $1 -p1 < shim-patches/Enable-NX.patch || exit 1
+#patch -d $1 -p1 < shim-patches/Enable-NX.patch || exit 1
 patch -d $1 -p1 < shim-patches/Make-sbat_var.S-parse-right-with-buggy-gcc-binutils.patch || exit 1
 
 patch -d $1 -p1 < shim-patches/0001-Disable-Command-line-handling.patch || exit 1
