@@ -1,7 +1,3 @@
-patching file BUILDING
-patching file Make.defaults
-patching file Makefile
-patching file post-process-pe.c
 patching file include/test.mk
 patching file sbat_var.S
 patching file test-sbat.c
@@ -587,9 +583,7 @@ aarch64-linux-gnu-objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame \
 	-j .vendor_cert -j .sbat -j .sbatlevel \
 	--target efi-app-aarch64 shimaa64.so shimaa64.efi
-./post-process-pe -vv  shimaa64.efi
-set_dll_characteristics():354: Updating DLL Characteristics from 0x0000 to 0x0100
-fix_checksum():412: Updating checksum from 0x000fb795 to 0x000fb895
+./post-process-pe -vv shimaa64.efi
 aarch64-linux-gnu-objcopy -D -j .text -j .sdata -j .data \
 	-j .dynamic -j .rodata -j .rel* \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame -j .sbat \
@@ -625,17 +619,13 @@ aarch64-linux-gnu-objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame \
 	-j .vendor_cert -j .sbat -j .sbatlevel \
 	--target efi-app-aarch64 mmaa64.so mmaa64.efi
-./post-process-pe -vv  mmaa64.efi
-set_dll_characteristics():354: Updating DLL Characteristics from 0x0000 to 0x0100
-fix_checksum():412: Updating checksum from 0x000e2072 to 0x000e2172
+./post-process-pe -vv mmaa64.efi
 aarch64-linux-gnu-objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	-j .dynamic -j .rodata -j .rel* \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame \
 	-j .vendor_cert -j .sbat -j .sbatlevel \
 	--target efi-app-aarch64 fbaa64.so fbaa64.efi
-./post-process-pe -vv  fbaa64.efi
-set_dll_characteristics():354: Updating DLL Characteristics from 0x0000 to 0x0100
-fix_checksum():412: Updating checksum from 0x00023a20 to 0x00023b20
+./post-process-pe -vv fbaa64.efi
 lcab v1.0b12 (2003) by Rien (rien@geekshop.be)
 nopath          : no
 recursive       : no

@@ -1,7 +1,3 @@
-patching file BUILDING
-patching file Make.defaults
-patching file Makefile
-patching file post-process-pe.c
 patching file include/test.mk
 patching file sbat_var.S
 patching file test-sbat.c
@@ -591,9 +587,7 @@ objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame \
 	-j .vendor_cert -j .sbat -j .sbatlevel \
 	--target efi-app-x86_64 shimx64.so shimx64.efi
-./post-process-pe -vv  shimx64.efi
-set_dll_characteristics():354: Updating DLL Characteristics from 0x0000 to 0x0100
-fix_checksum():412: Updating checksum from 0x000f0123 to 0x000f0223
+./post-process-pe -vv shimx64.efi
 objcopy -D -j .text -j .sdata -j .data \
 	-j .dynamic -j .rodata -j .rel* \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame -j .sbat \
@@ -629,17 +623,13 @@ objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame \
 	-j .vendor_cert -j .sbat -j .sbatlevel \
 	--target efi-app-x86_64 mmx64.so mmx64.efi
-./post-process-pe -vv  mmx64.efi
-set_dll_characteristics():354: Updating DLL Characteristics from 0x0000 to 0x0100
-fix_checksum():412: Updating checksum from 0x000d34b4 to 0x000d35b4
+./post-process-pe -vv mmx64.efi
 objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	-j .dynamic -j .rodata -j .rel* \
 	-j .rela* -j .dyn -j .reloc -j .eh_frame \
 	-j .vendor_cert -j .sbat -j .sbatlevel \
 	--target efi-app-x86_64 fbx64.so fbx64.efi
-./post-process-pe -vv  fbx64.efi
-set_dll_characteristics():354: Updating DLL Characteristics from 0x0000 to 0x0100
-fix_checksum():412: Updating checksum from 0x00017186 to 0x00017286
+./post-process-pe -vv fbx64.efi
 lcab v1.0b12 (2003) by Rien (rien@geekshop.be)
 nopath          : no
 recursive       : no
