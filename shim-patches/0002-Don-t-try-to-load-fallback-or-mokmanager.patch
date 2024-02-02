@@ -1,4 +1,4 @@
-From d63587cba9fdbbcebd228f97d6f5f25a1382d7a5 Mon Sep 17 00:00:00 2001
+From b6ee9d93c3a5292fc35e9cef404e27528ed895c0 Mon Sep 17 00:00:00 2001
 From: Thomas Frauendorfer | Miray Software <tf@miray.de>
 Date: Fri, 10 Jun 2022 15:36:27 +0200
 Subject: [PATCH 2/2] Don't try to load fallback or mokmanager
@@ -11,18 +11,18 @@ no need to try to start them
  1 file changed, 11 insertions(+)
 
 diff --git a/shim.c b/shim.c
-index a324d90b..1d1b7f5a 100644
+index bdb6b26e..e457176a 100644
 --- a/shim.c
 +++ b/shim.c
-@@ -760,6 +760,7 @@ verify_buffer (char *data, int datasize,
- 	return verify_buffer_authenticode(data, datasize, context, sha256hash, sha1hash);
+@@ -780,6 +780,7 @@ verify_buffer (char *data, int datasize,
+ 	return verify_buffer_sbat(data, datasize, context);
  }
  
 +#if 0
  static int
  is_removable_media_path(EFI_LOADED_IMAGE *li)
  {
-@@ -792,7 +793,9 @@ error:
+@@ -812,7 +813,9 @@ error:
  
  	return ret;
  }
@@ -32,7 +32,7 @@ index a324d90b..1d1b7f5a 100644
  static int
  should_use_fallback(EFI_HANDLE image_handle)
  {
-@@ -849,6 +852,8 @@ error:
+@@ -869,6 +872,8 @@ error:
  
  	return ret;
  }
@@ -41,7 +41,7 @@ index a324d90b..1d1b7f5a 100644
  /*
   * Open the second stage bootloader and read it into a buffer
   */
-@@ -1199,6 +1204,7 @@ done:
+@@ -1241,6 +1246,7 @@ done:
  EFI_STATUS init_grub(EFI_HANDLE image_handle)
  {
  	EFI_STATUS efi_status;
@@ -49,7 +49,7 @@ index a324d90b..1d1b7f5a 100644
  	int use_fb = should_use_fallback(image_handle);
  
  	efi_status = start_image(image_handle, use_fb ? FALLBACK :second_stage);
-@@ -1227,6 +1233,11 @@ EFI_STATUS init_grub(EFI_HANDLE image_handle)
+@@ -1269,6 +1275,11 @@ EFI_STATUS init_grub(EFI_HANDLE image_handle)
  		load_options_size = 0;
  		efi_status = start_image(image_handle, DEFAULT_LOADER);
  	}

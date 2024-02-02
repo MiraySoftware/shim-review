@@ -5,7 +5,8 @@ RUN apt update -y && \
 
 RUN mkdir /build
 
-RUN curl -L https://github.com/rhboot/shim/releases/download/15.7/shim-15.7.tar.bz2 --output /build/shim-15.7.tar.bz2 || exit 1
+RUN curl -L https://github.com/rhboot/shim/releases/download/15.8/shim-15.8.tar.bz2 --output /build/shim-15.8.tar.bz2 || exit 1
+# COPY shim-15.8.tar.bz2 /build/
 
 COPY . orig
 COPY build_shim_x64 build_shim_aa64 build_shim.inc MiraySoftwareAG2023.DER.cer sbat.miray.csv /build/

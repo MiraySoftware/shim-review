@@ -110,17 +110,13 @@ Yes
 ### URL for a repo that contains the exact code which was built to get this binary:
 *******************************************************************************
 
-https://github.com/rhboot/shim/tree/15.7
+https://github.com/rhboot/shim/tree/15.8
 
 The applied patches are in subdirectory shim-patches of this submission
 
 *******************************************************************************
 ### What patches are being applied and why:
 *******************************************************************************
-
-* Make-sbat_var.S-parse-right-with-buggy-gcc-binutils.patch
-
-Recommended/required upsteam patches after 15.7 release 
 
 
 * 0001-Disable-Command-line-handling.patch
@@ -285,17 +281,16 @@ https://github.com/rhboot/shim-review/issues/247
 
 Changes for Shim:
 
-- Updated to shim 15.7
-- Added patch: Make sbat_var.S parse right with buggy gcc/binutils
+- Updated to shim 15.8
 - Replaced certificate after the old certificate expired
 - dropped vendor_dbx file
-- SBAT generation number for shim.miray dropped back to 1 (as requested in review)
+- SBAT generation number for shim.miray dropped back to 1 (as requested in review #355)
 
 Changes for Grub:
 - Changed base to fedora-39 and rebased our own patches on top of that branch
 - Use EFI chainloader instead of Multiboot for Symobi when SecureBoot is active
 - Disable Multiboot loader when SecureBoot is active
-- SBAT generation number for grub.miray dropped back to 1 (as requested in review)
+- SBAT generation number for grub.miray dropped back to 1 (as requested in review #355)
 
 Changes for own operating system Symobi:
 - Added support for EFI boot protocol / EFI chainloader
@@ -307,9 +302,9 @@ Changes for own operating system Symobi:
 ### What is the SHA256 hash of your final SHIM binary?
 *******************************************************************************
 
-shim_mirayx64.efi: 9618b067b7b43621f5121394bd3cdebfdde9123317c91dafb003420bedbfc1c4
+shim_mirayx64.efi: f380dc1d382483c3229305c1fec4b57395edf04f515c439445aa09cc9b3feb94
 
-shim_mirayaa64.efi: e9e5843dd4d339fcf797d70f76a05833e7ff7286d980c1ca86d43979d38591ff
+shim_mirayaa64.efi: 3bab2c22c4c658be2fe63b528485b1f19c256d23e5585b3154e403db2e8683ef
 
 *******************************************************************************
 ### How do you manage and protect the keys used in your SHIM?
@@ -335,8 +330,8 @@ and only append your own. More information on how SBAT works can be found
 
 Shim:
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
-shim,3,UEFI shim,shim,1,https://github.com/rhboot/shim
-shim.miray,1,Miray Software,shim,miray-15.7,https://www.miray-software.com
+shim,4,UEFI shim,shim,1,https://github.com/rhboot/shim
+shim.miray,1,Miray Software,shim,miray-15.8,https://www.miray-software.com
 
 Grub:
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
@@ -433,14 +428,14 @@ zzio
 *******************************************************************************
 ### If you are using systemd-boot on arm64 or riscv, is the fix for [unverified Devicetree Blob loading](https://github.com/systemd/systemd/security/advisories/GHSA-6m6p-rjcq-334c) included?
 *******************************************************************************
-[your text here]
+Not used
 
 *******************************************************************************
 ### What is the origin and full version number of your bootloader (GRUB2 or systemd-boot or other)?
 *******************************************************************************
 
 sysload_2.8.3
-Based on fedora-39 branch from Oct 4, 2023.
+Based on GRUB2 from fedora-39 branch from Oct 4, 2023.
 That is the source for fedora release grub2-2.06-104.fc39
 
 Additional Patches on top of that:
