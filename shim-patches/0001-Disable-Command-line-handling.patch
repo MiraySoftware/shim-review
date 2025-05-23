@@ -1,0 +1,51 @@
+From 901e5588a7b63a0c2368ec3932984ff19be24280 Mon Sep 17 00:00:00 2001
+From: Thomas Frauendorfer | Miray Software <tf@miray.de>
+Date: Fri, 10 Jun 2022 14:53:46 +0200
+Subject: [PATCH 1/2] Disable Command line handling
+
+The command line handling caused problems in previous shim version.
+For our use case we only want to load the default boot loader, and
+we do not need the command line handling.
+So this patch removes the command line handling and always sets the
+default loader.
+---
+ shim.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/shim.c b/shim.c
+index 633163a0..bdb6b26e 100644
+--- a/shim.c
++++ b/shim.c
+@@ -1255,15 +1255,19 @@ EFI_STATUS init_grub(EFI_HANDLE image_handle)
+ /*
+  * Check the load options to specify the second stage loader
+  */
+-EFI_STATUS set_second_stage (EFI_HANDLE image_handle)
++EFI_STATUS set_second_stage (EFI_HANDLE image_handle UNUSED)
+ {
++#if 0
+ 	EFI_STATUS efi_status;
+ 	EFI_LOADED_IMAGE *li = NULL;
++#endif
+ 
+ 	second_stage = (optional_second_stage) ? optional_second_stage : DEFAULT_LOADER;
+ 	load_options = NULL;
+ 	load_options_size = 0;
+ 
++#if 0
++
+ 	efi_status = BS->HandleProtocol(image_handle, &LoadedImageProtocol,
+ 					(void **) &li);
+ 	if (EFI_ERROR(efi_status)) {
+@@ -1288,6 +1292,8 @@ EFI_STATUS set_second_stage (EFI_HANDLE image_handle)
+ 		return efi_status;
+ 	}
+ 
++#endif
++
+ 	return EFI_SUCCESS;
+ }
+ 
+-- 
+2.20.1
+

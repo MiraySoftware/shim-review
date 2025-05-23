@@ -1,0 +1,56 @@
+From b6ee9d93c3a5292fc35e9cef404e27528ed895c0 Mon Sep 17 00:00:00 2001
+From: Thomas Frauendorfer | Miray Software <tf@miray.de>
+Date: Fri, 10 Jun 2022 15:36:27 +0200
+Subject: [PATCH 2/2] Don't try to load fallback or mokmanager
+
+We only need to start the default loader which is built and signed by us.
+We don't distribute the fallback or mokmanager applications so there is
+no need to try to start them
+---
+ shim.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/shim.c b/shim.c
+index bdb6b26e..e457176a 100644
+--- a/shim.c
++++ b/shim.c
+@@ -780,6 +780,7 @@ verify_buffer (char *data, int datasize,
+ 	return verify_buffer_sbat(data, datasize, context);
+ }
+ 
++#if 0
+ static int
+ should_use_fallback(EFI_HANDLE image_handle)
+ {
+@@ -869,6 +872,8 @@ error:
+ 
+ 	return ret;
+ }
++#endif
++
+ /*
+  * Open the second stage bootloader and read it into a buffer
+  */
+@@ -1241,6 +1246,7 @@ done:
+ EFI_STATUS init_grub(EFI_HANDLE image_handle)
+ {
+ 	EFI_STATUS efi_status;
++#if 0
+ 	int use_fb = should_use_fallback(image_handle);
+ 
+ 	efi_status = start_image(image_handle, use_fb ? FALLBACK :second_stage);
+@@ -1269,6 +1275,11 @@ EFI_STATUS init_grub(EFI_HANDLE image_handle)
+ 		load_options_size = 0;
+ 		efi_status = start_image(image_handle, DEFAULT_LOADER);
+ 	}
++#endif
++
++	load_options = NULL;
++	load_options_size = 0;
++	efi_status = start_image(image_handle, DEFAULT_LOADER);
+ 
+ 	if (EFI_ERROR(efi_status)) {
+ 		console_print(L"start_image() returned %r\n", efi_status);
+-- 
+2.20.1
+

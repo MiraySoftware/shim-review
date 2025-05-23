@@ -1,0 +1,11 @@
+--- a/Make.defaults	2025-04-28 14:28:07.575925500 +0200
++++ b/Make.defaults	1970-01-01 01:00:00.000000000 +0100
+@@ -28,7 +28,7 @@
+ DEBUGINFO	?= $(prefix)/lib/debug/
+ DEBUGSOURCE	?= $(prefix)/src/debug/
+ OSLABEL		?= $(EFIDIR)
++DEFAULT_LOADER	?= grub$(ARCH_SUFFIX).efi
+-DEFAULT_LOADER	?= \\\\grub$(ARCH_SUFFIX).efi
+ DASHJ		?= -j$(shell echo $$(($$(grep -c "^model name" /proc/cpuinfo) + 1)))
+ 
+ ARCH		?= $(shell $(CC) -dumpmachine | cut -f1 -d- | sed s,i[3456789]86,ia32,)
